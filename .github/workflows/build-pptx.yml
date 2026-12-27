@@ -1,0 +1,62 @@
+name: Build PowerPoint Presentation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'scripts/generate_pptx.py'
+      - 'screenshots/**'
+      - 'icon-192.png'
+      - '.github/workflows/build-pptx.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-pptx:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install python-pptx and Pillow
+        run: pip install python-pptx pillow
+
+      - name: Generate and verify Your-Planty-Presentation.pptx
+        run: |
+          python scripts/generate_pptx.py
+          python - <<'PY'
+          from pathlib import Path
+          from pptx import Presentation
+
+          p = Path("Your-Planty-Presentation.pptx")
+          assert p.exists() and p.stat().st_size > 100_000, f"Unexpected PPTX size: {p.stat().st_size if p.exists() else 0}"
+          prs = Presentation(str(p))
+          assert len(prs.slides) == 15, f"Expected 15 slides, got {len(prs.slides)}"
+          notes_count = sum(1 for s in prs.slides if s.has_notes_slide and s.notes_slide.notes_text_frame.text.strip())
+          pic_count = sum(1 for s in prs.slides for sh in s.shapes if sh.shape_type == 13)
+          assert notes_count == 15, f"Expected notes on all 15 slides, got {notes_count}"
+          assert pic_count >= 6, f"Expected >= 6 embedded images, got {pic_count}"
+          print(f"PPTX VERIFIED: {len(prs.slides)} slides, {notes_count} notes, {pic_count} images, {p.stat().st_size:,} bytes")
+          PY
+
+      - name: Upload PPTX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Your-Planty-Presentation
+          path: Your-Planty-Presentation.pptx
+
+      - name: Attach PPTX to GitHub Release v1.0-apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view v1.0-apk >/dev/null 2>&1; then
+            gh release upload v1.0-apk Your-Planty-Presentation.pptx --clobber
+          fi
