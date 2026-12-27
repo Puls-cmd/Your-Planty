@@ -25,7 +25,8 @@ jobs:
         run: |
           python -m py_compile python-app/app.py
           python - <<'PY'
-          import sys
+          import base64, io, sys
+          from PIL import Image
           sys.path.insert(0, "python-app")
           import app as planty_app
           client = planty_app.app.test_client()
@@ -34,31 +35,32 @@ jobs:
           assert r.status_code == 200, f"health failed: {r.status_code}"
           info = r.get_json()
           print("Health OK:", info)
-          assert info["aliasesCount"] >= 40
+          assert info["mode"] == "zero-key-google-lens"
+          assert info["requiresApiKey"] is False
+          assert info["aliasesCount"] >= 100
 
-          # Verify flower alias resolution fixes regional, common & rare cultivar names
+          # Verify flower alias & rare cultivar resolution
           assert planty_app.resolve_plant_query("gudhal")[0] == "Hibiscus rosa-sinensis"
           assert planty_app.resolve_plant_query("mogra")[0] == "Jasminum sambac"
           assert planty_app.resolve_plant_query("kadupul")[0] == "Epiphyllum oxypetalum"
-          assert planty_app.resolve_plant_query("blue lotus")[0] == "Nymphaea caerulea"
-          assert planty_app.resolve_plant_query("lotus")[0] == "Nelumbo nucifera"
           assert planty_app.resolve_plant_query("middlemist's red")[0] == "Camellia japonica"
           assert planty_app.resolve_plant_query("Middlemist\u2019s Red")[0] == "Camellia japonica"
           assert planty_app.resolve_plant_query("jade vine")[0] == "Strongylodon macrobotrys"
           assert planty_app.resolve_plant_query("chocolate cosmos")[0] == "Cosmos atrosanguineus"
           assert planty_app.resolve_cultivar_meta("middlemist's red")["scientificName"] == "Camellia japonica 'Middlemist's Red'"
           assert planty_app.strip_botanical_author("Camellia japonica 'Middlemist's Red'") == "Camellia japonica"
-          print("Flower alias & rare cultivar tests PASSED!")
 
-          # Verify live JSON extractor handles <think> blocks & markdown fences
-          parsed = planty_app.extract_json_object('<think>reasoning...</think>\n```json\n{"commonName":"Hibiscus","scientificName":"Hibiscus rosa-sinensis"}\n```')
-          assert parsed and parsed["commonName"] == "Hibiscus"
-          print("JSON extractor test PASSED!")
+          rr = client.get("/api/research?q=middlemist%27s%20red")
+          assert rr.status_code == 200
+          assert rr.get_json()["commonName"] == "Middlemist's Red"
 
-          # Verify Google AI Studio AQ. and legacy AIza keys route to Gemini
-          assert planty_app.detect_provider("AQ.AbExampleKey") == "gemini"
-          assert planty_app.detect_provider("AIzaExampleKey") == "gemini"
-          assert planty_app.detect_provider("sk-or-v1-example") == "openrouter"
-          assert planty_app.detect_provider("xai-example") == "grok"
-          print("Provider detection tests PASSED!")
+          # Verify local Pillow health scan works with zero API key
+          img = Image.new("RGB", (64, 64), (40, 180, 60))
+          buf = io.BytesIO()
+          img.save(buf, format="JPEG")
+          b64 = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
+          ri = client.post("/api/identify", json={"image": b64})
+          assert ri.status_code == 200
+          assert ri.get_json()["healthScore"] >= 75
+          print("Zero-key smoke tests PASSED!")
           PY

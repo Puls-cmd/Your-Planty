@@ -51,14 +51,14 @@
 
   const UI_STRINGS = {
     en: {
-      searchPlaceholder: 'Search on Google (Rose, Lotus, Kadupul, Neem)...',
+      searchPlaceholder: "Paste plant name from Google Lens (Middlemist's Red, Lotus)...",
       lookupBtn: 'Search',
       scannerTitle: 'Plant Scanner',
       dropTitle: 'Upload or drop a plant photo',
       dropSub: 'Auto-compressed for fast mobile scan',
       rescan: 'Re-scan',
       liveCamera: 'Live Camera',
-      diagnoseBtn: 'Identify Plant',
+      diagnoseBtn: 'Health Scan',
       quickDemo: 'Instant Specimens',
       envSim: 'Photo View Tuning',
       sunlight: 'Brightness',
@@ -83,7 +83,7 @@
       captureBtn: 'Capture & Identify Plant',
     },
     hi: {
-      searchPlaceholder: 'Google पर खोजें (तुलसी, नीम, कमल, गुलाब)...',
+      searchPlaceholder: 'Google Lens से पौधे का नाम यहाँ पेस्ट करें...',
       lookupBtn: 'खोजें',
       scannerTitle: 'पौधा स्कैनर',
       dropTitle: 'पौधे की फोटो अपलोड करें',
@@ -115,11 +115,11 @@
       captureBtn: 'फोटो लें और पहचानें',
     },
     es: {
-      searchPlaceholder: 'Buscar en Google (Rosa, Loto, Monstera)...',
+      searchPlaceholder: 'Pega el nombre de Google Lens...',
       lookupBtn: 'Buscar',
       scannerTitle: 'Escáner',
       dropTitle: 'Sube una foto de la planta',
-      dropSub: 'Análisis neuronal + Grok Vision',
+      dropSub: 'Salud local + Google Lens (sin clave)',
       rescan: 'Reescanear',
       liveCamera: 'Cámara en Vivo',
       diagnoseBtn: 'Diagnosticar',
@@ -147,11 +147,11 @@
       captureBtn: 'Capturar y Reconocer',
     },
     fr: {
-      searchPlaceholder: 'Rechercher sur Google (Rose, Lotus, Monstera)...',
+      searchPlaceholder: 'Collez le nom depuis Google Lens...',
       lookupBtn: 'Chercher',
       scannerTitle: 'Scanner',
       dropTitle: 'Importer une photo de plante',
-      dropSub: 'Analyse neurale + Grok Vision',
+      dropSub: 'Santé locale + Google Lens (sans clé)',
       rescan: 'Rescanner',
       liveCamera: 'Caméra Live',
       diagnoseBtn: 'Diagnostiquer',

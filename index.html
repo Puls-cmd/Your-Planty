@@ -10,14 +10,14 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Your Planty — Plant Vision &amp; Botanical Guide</title>
+  <title>Your Planty — Plant Care, Google Lens &amp; Talking AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Solid Fixed Top Navigation Bar (Centered Controls) -->
+  <!-- Solid Fixed Top Navigation Bar (Centered Controls — Zero API Keys) -->
   <header class="top-bar">
     <div class="top-bar-inner">
       <div class="brand">
@@ -32,18 +32,17 @@
         <input
           type="text"
           id="global-plant-search"
-          placeholder="Search on Google (Rose, Lotus, Kadupul, Neem)..."
+          placeholder="Paste plant name from Google Lens (e.g. Middlemist's Red, Lotus)..."
           data-i18n-placeholder="searchPlaceholder"
           autocomplete="off"
         />
         <button id="global-search-btn" class="btn-solid-amber" data-i18n="lookupBtn">Search</button>
-        <button id="google-web-search-btn" class="btn-google-chip" type="button" title="Open query directly in Google Search">Google</button>
       </div>
 
       <div class="top-center-controls">
-        <span id="online-status-pill" class="online-pill" title="Real-Time Internet Research Status">
+        <span id="online-status-pill" class="online-pill" title="Network Status">
           <span class="online-dot"></span>
-          <span id="online-status-text">Live Net</span>
+          <span id="online-status-text">Online</span>
         </span>
         <button id="install-app-btn" class="btn-outline" title="Install as App">Install</button>
 
@@ -62,23 +61,17 @@
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
           </svg>
         </button>
-
-        <button id="open-settings-btn" class="icon-btn" title="AI API Key Settings" aria-label="Settings">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
-        </button>
       </div>
     </div>
   </header>
 
   <!-- Lightweight Pure 2D Main Workspace -->
   <main class="app-layout">
-    <!-- Left Full-Height Sidebar: Scanner & Real Specimen Gallery -->
+    <!-- Left Sidebar: Photo Scanner & Real Specimen Gallery -->
     <aside id="left-sidebar" class="sidebar sidebar-left">
       <div class="sidebar-head">
         <h2 data-i18n="scannerTitle">Plant Scanner</h2>
-        <span class="engine-badge" id="engine-mode-pill">Setup Free Key</span>
+        <span class="engine-badge" id="engine-mode-pill">No API Key</span>
       </div>
 
       <div class="card max-card">
@@ -109,7 +102,7 @@
             <span data-i18n="liveCamera">Live Camera</span>
           </button>
           <button id="analyze-btn" class="btn-accent-warm" disabled>
-            <span data-i18n="diagnoseBtn">Identify Plant</span>
+            <span data-i18n="diagnoseBtn">Health Scan</span>
           </button>
         </div>
 
@@ -117,7 +110,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>
           </svg>
-          <span>Google Lens Scan (No Key)</span>
+          <span>Open in Google Lens</span>
         </button>
 
         <p id="scan-status-note" class="scan-status-note hidden"></p>
@@ -149,7 +142,7 @@
       </div>
     </aside>
 
-    <!-- Right Main Panel: Real Photo Showcase + Maximum-Size Cards -->
+    <!-- Right Main Panel: Real Photo Showcase + Focused Cards -->
     <section id="detail-panel" class="main-panel">
       <!-- Real Plant Photo Banner (Pure Crisp 2D) -->
       <div id="hero-card" class="card max-card photo-hero-card">
@@ -174,28 +167,16 @@
           <div class="plant-identity">
             <h1 id="plant-common-name">Red Rose</h1>
             <p class="sci-name" id="plant-sci-name">Rosa chinensis • Rosaceae</p>
-            <p class="telemetry-line" id="telemetry-text">Health Score 95% • Verified Record</p>
+            <p class="telemetry-line" id="telemetry-text">Health Score 95% • Zero API Key</p>
           </div>
         </div>
       </div>
 
-      <!-- Alert Banner (Only visible if photo ID needs an API key or returned an error) -->
-      <div id="api-alert-card" class="card max-card alert-banner hidden">
-        <div class="alert-banner-text">
-          <strong id="api-alert-title">Free Gemini API Key Needed for Photo Recognition</strong>
-          <p id="api-alert-detail">Tap Settings and paste your free Google Gemini (AQ... or AIza...) key from aistudio.google.com/api-keys — or use Google Lens with no key.</p>
-        </div>
-        <div class="alert-actions">
-          <button id="alert-lens-btn" class="btn-lens-nokey" type="button">Google Lens (No Key)</button>
-          <button id="alert-open-settings-btn" class="btn-solid-amber">Open Settings</button>
-        </div>
-      </div>
-
-      <!-- Clean Tabs Bar -->
+      <!-- Clean 4-Tab Bar -->
       <div class="tabs-bar tabs-4">
         <button class="tab-btn active" data-tab="diagnosis" data-i18n="tabDiagnosis">Overview</button>
         <button class="tab-btn" data-tab="nurture" data-i18n="tabNurture">Care</button>
-        <button class="tab-btn" data-tab="research">Google</button>
+        <button class="tab-btn" data-tab="lens">Google Lens</button>
         <button class="tab-btn" data-tab="talk" data-i18n="tabTalk">Talking AI</button>
       </div>
 
@@ -216,20 +197,9 @@
           <p class="card-body-lg" id="plant-description">Prized across cultures for layered fragrance and velvety petals, the China Rose blooms repeatedly from spring through autumn on thorny woody canes.</p>
         </div>
 
-        <div id="overview-google-card" class="card max-card google-inapp-card">
-          <div class="card-title-row google-card-head">
-            <span class="section-label">Google Results (In-App)</span>
-            <span class="engine-badge" id="overview-google-mode">Google</span>
-          </div>
-          <div id="overview-google-queries" class="google-queries-row hidden"></div>
-          <p id="overview-google-summary" class="google-summary-box hidden"></p>
-          <div id="overview-google-images-strip" class="google-img-strip hidden"></div>
-          <ul id="overview-google-list" class="google-results-list"></ul>
-          <div class="google-card-footer">
-            <button id="see-all-google-btn" class="btn-outline" type="button">See All Results &amp; Photos</button>
-            <a id="overview-google-external" class="google-ext-link" href="https://www.google.com/search?q=Red+Rose+plant+flower+care" target="_blank" rel="noopener">Open on google.com</a>
-          </div>
-        </div>
+        <button id="overview-open-lens-btn" class="btn-lens-nokey full-w lg-btn" type="button">
+          Identify a Photo with Google Lens (No API Key)
+        </button>
 
         <button id="speak-report-btn" class="btn-primary-warm full-w lg-btn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -277,75 +247,45 @@
         </div>
       </div>
 
-      <!-- Tab 3: Google Search & Real-Time Online Research -->
-      <div id="tab-research" class="tab-content">
-        <div class="card max-card research-header-card">
-          <div>
-            <span class="info-label">Google Search &amp; Live Botanical Research</span>
-            <p class="research-meta" id="research-status-meta">Waiting for live Google research query...</p>
-          </div>
-          <button id="refresh-research-btn" class="btn-accent-warm">Refresh Live</button>
-        </div>
-
-        <div id="google-results-card" class="card max-card google-inapp-card">
+      <!-- Tab 3: Dedicated Zero-Key Google Lens Tab -->
+      <div id="tab-lens" class="tab-content">
+        <div class="card max-card">
           <div class="card-title-row google-card-head">
-            <span class="section-label">Google Results (In-App)</span>
-            <span class="engine-badge" id="google-mode-badge">Google</span>
+            <span class="section-label">Google Lens — Zero API Key</span>
+            <span class="engine-badge">Official Handoff</span>
           </div>
-          <div id="res-google-queries" class="google-queries-row hidden"></div>
-          <p id="res-google-summary" class="google-summary-box hidden"></p>
-          <div id="res-google-images-strip" class="google-img-strip hidden"></div>
-          <ul id="res-google-list" class="google-results-list"></ul>
-          <div class="google-quick-actions google-tab-actions" style="margin-top:10px;">
-            <a id="res-google-web-btn" class="source-link-chip" href="https://www.google.com/search?q=Red+Rose+plant+flower+care" target="_blank" rel="noopener">Open on google.com</a>
-            <a id="res-google-img-btn" class="source-link-chip" href="https://www.google.com/search?tbm=isch&amp;q=Red+Rose+flower+plant" target="_blank" rel="noopener">More on Google Images</a>
-            <button id="res-lens-trigger-btn" class="source-link-chip btn-chip-btn" type="button">Google Lens (No Key)</button>
-            <a id="res-google-lens-btn" class="hidden" href="https://lens.google.com/" target="_blank" rel="noopener">Google Lens</a>
-          </div>
-        </div>
 
-        <div class="stats-grid-4">
-          <div class="card stat-card">
-            <span class="stat-label">GBIF Global Records</span>
-            <strong class="stat-value" id="res-gbif-count">—</strong>
+          <div id="lens-preview-box" class="lens-preview-box hidden">
+            <img id="lens-preview-img" alt="Photo ready for Google Lens" />
           </div>
-          <div class="card stat-card">
-            <span class="stat-label">iNaturalist Sightings</span>
-            <strong class="stat-value" id="res-inat-count">—</strong>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Conservation Status</span>
-            <strong class="stat-value" id="res-conservation">—</strong>
-          </div>
-          <div class="card stat-card">
-            <span class="stat-label">Taxon Rank</span>
-            <strong class="stat-value" id="res-rank">—</strong>
+
+          <p id="lens-status-text" class="lens-status-text">
+            Take or upload a plant photo, then tap "Send Photo to Google Lens" to identify it for free with no API key. Paste the plant name back below to load its care guide and Talking AI.
+          </p>
+
+          <div class="lens-actions-grid">
+            <button id="lens-share-btn" class="btn-primary-warm" type="button">Send Photo to Google Lens</button>
+            <a id="lens-open-web-link" class="btn-accent-warm lens-link-btn" href="https://lens.google.com/" target="_blank" rel="noopener">Open lens.google.com</a>
+            <button id="lens-take-photo-btn" class="btn-outline" type="button">Take Photo</button>
+            <button id="lens-upload-photo-btn" class="btn-outline" type="button">Upload Photo</button>
+            <button id="lens-health-scan-btn" class="btn-outline" type="button">Run Local Health Scan</button>
+            <a id="lens-download-link" class="btn-mini lens-link-btn hidden" download="your-planty-lens.jpg">Save Photo</a>
           </div>
         </div>
 
         <div class="card max-card">
-          <span class="info-label">Live Taxonomy &amp; Global Distribution</span>
-          <p class="taxonomy-line" id="res-taxonomy">Loading taxonomic hierarchy...</p>
-          <p class="card-body-lg" id="res-countries" style="margin-top:8px;">Observed regions will appear here from live GBIF records.</p>
-        </div>
-
-        <div class="card max-card">
-          <span class="info-label">Recent Wild Sightings (iNaturalist Live)</span>
-          <ul id="res-sightings-list" class="research-list"></ul>
-        </div>
-
-        <div class="card max-card">
-          <span class="info-label">Peer-Reviewed Research Papers (OpenAlex Live)</span>
-          <ul id="res-papers-list" class="research-list"></ul>
-        </div>
-
-        <div class="card max-card">
-          <span class="info-label">Verified Web Sources</span>
-          <div id="res-sources-links" class="source-links"></div>
+          <label class="settings-label" for="lens-result-input">Got the plant name from Google Lens? Load its full report here:</label>
+          <div class="chat-input-row">
+            <input type="text" id="lens-result-input" placeholder="Paste name (e.g. Middlemist's Red, Hibiscus, Monstera)..." autocomplete="off" />
+            <button id="lens-lookup-btn" class="btn-solid-amber" type="button">Load</button>
+          </div>
+          <p class="lens-footnote">
+            Note: Google blocks embedding lens.google.com inside third-party frames and does not offer a free no-key Lens API, so Your Planty uses the official Share / Lens handoff with instant return lookup and local chlorophyll health scanning.
+          </p>
         </div>
       </div>
 
-      <!-- Tab 4: Talking AI -->
+      <!-- Tab 4: Talking AI (100% Local, Zero API Key) -->
       <div id="tab-talk" class="tab-content">
         <div class="card max-card voice-bar-card">
           <div class="voice-bar-left">
@@ -360,7 +300,7 @@
         <div id="chat-messages" class="chat-messages">
           <div class="chat-msg ai">
             <div class="msg-bubble">
-              Hello. I am Your Planty AI. Ask anything about this plant or any species on Earth by typing or tapping the microphone.
+              Hello. I am Your Planty AI. Ask about watering, sunlight, soil, safety, or origin for this plant in 42 languages — no API key required.
             </div>
           </div>
         </div>
@@ -397,17 +337,17 @@
       </svg>
       <span>Camera</span>
     </button>
+    <button id="dock-lens-btn" class="dock-btn" title="Open Google Lens">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>
+      </svg>
+      <span>Lens</span>
+    </button>
     <button id="dock-talk-btn" class="dock-btn" title="Open Talking AI">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/>
       </svg>
       <span>Ask AI</span>
-    </button>
-    <button id="dock-details-btn" class="dock-btn" title="View Plant Details">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-      </svg>
-      <span>Details</span>
     </button>
   </nav>
 
@@ -417,7 +357,7 @@
       <div class="modal-header">
         <div>
           <h3 data-i18n="cameraTitle">Plant Camera</h3>
-          <p class="camera-sub" id="camera-model-status">Fast 2D capture — auto-optimized for AI recognition</p>
+          <p class="camera-sub" id="camera-model-status">Fast 2D capture — Google Lens &amp; local health scan</p>
         </div>
         <div class="camera-head-actions">
           <button id="flip-camera-btn" class="btn-mini">Flip</button>
@@ -432,63 +372,12 @@
         </div>
       </div>
       <div class="modal-footer modal-footer-stack">
-        <button id="capture-photo-btn" class="btn-primary-warm full-w lg-btn" data-i18n="captureBtn">
-          Capture &amp; Identify Plant
+        <button id="capture-lens-btn" class="btn-primary-warm full-w lg-btn" type="button">
+          Capture &amp; Send to Google Lens
         </button>
-        <button id="capture-lens-btn" class="btn-lens-nokey full-w" type="button">
-          Capture &amp; Open in Google Lens (No Key)
+        <button id="capture-photo-btn" class="btn-accent-warm full-w" type="button">
+          Capture &amp; Local Health Scan
         </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Settings Modal: Google Gemini Vision (Primary) -->
-  <div id="settings-modal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Google Gemini Vision AI Settings</h3>
-        <button id="close-settings-btn" class="btn-mini danger">Close</button>
-      </div>
-      <div class="settings-body">
-        <p class="settings-desc">
-          <strong>Primary Engine: Google Gemini Vision + Google Search Grounding</strong> (free, no card required).<br />
-          1. Open <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">aistudio.google.com/api-keys</a> → click <strong>Create API key</strong>.<br />
-          2. Paste your <code>AQ...</code> (new auth key) or legacy <code>AIza...</code> key below (stored privately on your device only).<br />
-          <small>Also auto-detects optional OpenRouter (<code>sk-or-...</code>) keys if pasted.</small>
-        </p>
-
-        <label class="settings-label" for="api-key-input">Gemini API Key (AQ... or AIza...)</label>
-        <input type="password" id="api-key-input" placeholder="AQ.Ab... or AIzaSy... (Free Google Gemini Key)" autocomplete="off" />
-
-        <label class="settings-label" for="gemini-model-input">Gemini Vision Model</label>
-        <select id="gemini-model-input">
-          <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended + Google Search)</option>
-          <option value="gemini-2.0-flash">gemini-2.0-flash (Fast Vision)</option>
-          <option value="gemini-1.5-flash">gemini-1.5-flash (Legacy Stable)</option>
-        </select>
-
-        <label class="settings-label" for="api-proxy-input">Optional Proxy URL (only if browser blocks CORS)</label>
-        <input type="url" id="api-proxy-input" placeholder="Leave blank inside Your-Planty.apk or Python app" />
-
-        <div class="settings-divider"></div>
-        <p class="settings-desc">
-          <strong>Google Search Engine (Optional Custom Search JSON API)</strong><br />
-          Gemini already uses official <strong>Google Search Grounding</strong> automatically. To also embed live Google Web results &amp; Google Images right inside the app (no CAPTCHAs), add your own Search API Key and Engine ID (<code>cx</code>) from <a href="https://programmablesearchengine.google.com/" target="_blank" rel="noopener">programmablesearchengine.google.com</a>.
-        </p>
-
-        <label class="settings-label" for="google-cse-key-input">Google Custom Search API Key (optional)</label>
-        <input type="password" id="google-cse-key-input" placeholder="AIza... (Custom Search JSON API Key)" autocomplete="off" />
-
-        <label class="settings-label" for="google-cse-cx-input">Google Search Engine ID / cx (optional)</label>
-        <input type="text" id="google-cse-cx-input" placeholder="e.g. 0123456789abcdef:ghijklmno" autocomplete="off" />
-
-        <div class="settings-actions">
-          <button id="save-settings-btn" class="btn-primary-warm">Save</button>
-          <button id="test-api-btn" class="btn-accent-warm">Test Gemini Key</button>
-          <button id="test-google-cse-btn" class="btn-outline" type="button">Test Google Search</button>
-          <button id="clear-settings-btn" class="btn-mini">Clear</button>
-        </div>
-        <p id="settings-status" class="settings-status"></p>
       </div>
     </div>
   </div>
@@ -519,62 +408,7 @@
     </div>
   </div>
 
-  <!-- Zero-Key Google Lens Modal (Official Share / Lens Handoff + Instant Return Lookup) -->
-  <div id="lens-modal" class="modal hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h3>Google Lens — No API Key Needed</h3>
-          <p class="camera-sub">Official free visual lookup on Android &amp; web</p>
-        </div>
-        <button id="close-lens-btn" class="btn-mini danger">Close</button>
-      </div>
-
-      <div id="lens-preview-box" class="lens-preview-box hidden">
-        <img id="lens-preview-img" alt="Photo ready for Google Lens" />
-      </div>
-
-      <p id="lens-status-text" class="lens-status-text">
-        Take or upload a plant photo to send directly to Google Lens with zero API key.
-      </p>
-
-      <div class="lens-actions-grid">
-        <button id="lens-share-btn" class="btn-primary-warm" type="button">Send Photo to Google Lens</button>
-        <a id="lens-open-web-link" class="btn-accent-warm lens-link-btn" href="https://lens.google.com/" target="_blank" rel="noopener">Open lens.google.com</a>
-        <button id="lens-take-photo-btn" class="btn-outline" type="button">Take Photo</button>
-        <button id="lens-upload-photo-btn" class="btn-outline" type="button">Upload Photo</button>
-        <a id="lens-download-link" class="btn-mini lens-link-btn hidden" download="your-planty-lens.jpg">Save Photo</a>
-      </div>
-
-      <div class="settings-divider" style="margin-top:14px;"></div>
-      <label class="settings-label" for="lens-result-input">Got the plant name from Google Lens? Load full report here:</label>
-      <div class="chat-input-row">
-        <input type="text" id="lens-result-input" placeholder="Paste name (e.g. Hibiscus, Kadupul, Monstera)..." autocomplete="off" />
-        <button id="lens-lookup-btn" class="btn-solid-amber" type="button">Load</button>
-      </div>
-      <p class="lens-footnote">
-        Note: Google blocks embedding lens.google.com inside third-party frames and does not offer a free no-key Lens API, so Your Planty uses the official Share / Lens handoff with instant return lookup.
-      </p>
-    </div>
-  </div>
-
-  <!-- In-App Photo Viewer Modal (Zero leaving the app!) -->
-  <div id="photo-lightbox-modal" class="modal hidden">
-    <div class="modal-card lightbox-card">
-      <div class="modal-header">
-        <h3 id="lightbox-caption">Plant Photo</h3>
-        <button id="close-lightbox-btn" class="btn-mini danger">Close</button>
-      </div>
-      <div class="lightbox-frame">
-        <img id="lightbox-img" alt="Selected plant photo" />
-      </div>
-      <div class="settings-actions" style="margin-top:12px;">
-        <button id="lightbox-use-btn" class="btn-primary-warm full-w">Use as Main Photo</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Lightweight Pure 2D Scripts (Zero Three.js, Zero Heavy Startup Loads!) -->
+  <!-- Lightweight Pure 2D Scripts (Zero API Keys, Zero Heavy Startup Loads!) -->
   <script src="i18n.js"></script>
   <script src="plant-engine.js"></script>
   <script src="voice-ai.js"></script>
